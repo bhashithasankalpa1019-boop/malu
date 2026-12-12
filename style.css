@@ -1,0 +1,214 @@
+/* ============================================
+   STYLE.CSS - Website eke lassana (design)
+   HTML eka "body", "card" wage names walata
+   methana color, size, layout denawa.
+   ============================================ */
+
+/* ---- 1. Colors eka ekathu thanakin wenas karanna puluwan ---- */
+:root {
+  --blue: #0b5c8e;        /* pradhana nil colour eka */
+  --dark-blue: #073b5c;   /* ehata wada dark nil */
+  --orange: #ff7a1a;      /* buttons walata */
+  --light: #f4f9fc;       /* light background */
+  --text: #223;           /* akuru colour */
+}
+
+/* ---- 2. Okkoma thanata common rules ---- */
+* {
+  margin: 0;              /* default gap ain karanawa */
+  padding: 0;
+  box-sizing: border-box; /* width calculation ikmanata wenawa */
+}
+
+html {
+  scroll-behavior: smooth; /* menu click karama lassanata scroll wenawa */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Content eka madata thiyenna, loku screen eke pahala wenna epa */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---- 3. HEADER ---- */
+.header {
+  background: var(--dark-blue);
+  color: white;
+  position: sticky;   /* scroll karaddi udama thiyenawa */
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;                  /* logo ekai menu ekai eka line ekata */
+  justify-content: space-between; /* ekak wamata, ekak dakunata */
+  align-items: center;
+  padding: 14px 0;
+}
+
+.logo {
+  font-size: 26px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;   /* underline ain karanawa */
+  margin-left: 20px;
+  font-weight: bold;
+}
+
+.menu a:hover {
+  color: var(--orange);    /* mouse eka daddi colour wenas wenawa */
+}
+
+/* ---- 4. HERO (loku mukalama) ---- */
+.hero {
+  /* nil colour gradient ekak background ekata */
+  background: linear-gradient(135deg, var(--blue), var(--dark-blue));
+  color: white;
+  text-align: center;
+  padding: 100px 0;
+}
+
+.hero h2 {
+  font-size: 44px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+/* ---- 5. BUTTONS ---- */
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;       /* goda corners */
+  text-decoration: none;
+  font-weight: bold;
+  margin: 6px;
+  transition: 0.3s;          /* hover eka smooth wenawa */
+}
+
+.btn:hover {
+  transform: translateY(-3px); /* tikak udata yanawa */
+  opacity: 0.9;
+}
+
+.whatsapp { background: #25d366; }
+.call     { background: var(--blue); }
+
+/* ---- 6. SECTIONS ---- */
+.section {
+  padding: 70px 0;
+}
+
+.grey {
+  background: var(--light);
+}
+
+.title {
+  text-align: center;
+  font-size: 32px;
+  color: var(--dark-blue);
+  margin-bottom: 35px;
+}
+
+/* ---- 7. CARDS (malu boxes) ---- */
+.cards {
+  display: grid;
+  /* screen eka anuwa cards gana ekama wenas wenawa */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1); /* sulu shadow ekak */
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);  /* hover karaddi udata */
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.emoji {
+  font-size: 54px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.price {
+  display: inline-block;
+  margin-top: 12px;
+  background: var(--orange);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.note {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* ---- 8. CONTACT ---- */
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.contact .btn {
+  margin-top: 20px;
+}
+
+/* ---- 9. FOOTER ---- */
+.footer {
+  background: var(--dark-blue);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ---- 10. PHONE EKATA (podi screen) ---- */
+/* Screen eka 700px wala wadi podi nam methana rules wada karanawa */
+@media (max-width: 700px) {
+  .header-inner {
+    flex-direction: column;   /* logo udin, menu pahalin */
+  }
+  .menu a {
+    margin: 0 8px;
+    font-size: 14px;
+  }
+  .hero {
+    padding: 60px 0;
+  }
+  .hero h2 {
+    font-size: 30px;
+  }
+}
